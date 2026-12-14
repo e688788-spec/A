@@ -1,0 +1,118 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-foreground: var(--terracotta-foreground);
+  --color-gold: var(--gold);
+  --color-success: var(--success);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: "Heebo", sans-serif;
+  --font-display: "Frank Ruhl Libre", serif;
+  --shadow-soft: 0 18px 55px -24px oklch(0.3 0.04 75 / 22%);
+  --shadow-card: 0 12px 36px -18px oklch(0.3 0.04 75 / 20%);
+  --animate-fade-up: fade-up 0.65s ease-out both;
+  --animate-float: float 5s ease-in-out infinite;
+  --animate-steam: steam 2.4s ease-in-out infinite;
+}
+
+:root {
+  --radius: 0.9rem;
+  --background: oklch(0.982 0.009 82);
+  --foreground: oklch(0.27 0.032 72);
+  --card: oklch(0.997 0.004 82);
+  --card-foreground: oklch(0.27 0.032 72);
+  --popover: oklch(0.997 0.004 82);
+  --popover-foreground: oklch(0.27 0.032 72);
+  --primary: oklch(0.38 0.061 128);
+  --primary-foreground: oklch(0.982 0.009 82);
+  --secondary: oklch(0.933 0.026 86);
+  --secondary-foreground: oklch(0.32 0.048 103);
+  --muted: oklch(0.952 0.013 84);
+  --muted-foreground: oklch(0.51 0.026 76);
+  --accent: oklch(0.925 0.04 55);
+  --accent-foreground: oklch(0.43 0.1 42);
+  --terracotta: oklch(0.57 0.137 42);
+  --terracotta-foreground: oklch(0.985 0.008 75);
+  --gold: oklch(0.78 0.11 82);
+  --success: oklch(0.54 0.105 140);
+  --destructive: oklch(0.54 0.18 28);
+  --destructive-foreground: oklch(0.985 0.008 75);
+  --border: oklch(0.89 0.02 80);
+  --input: oklch(0.86 0.023 80);
+  --ring: oklch(0.57 0.137 42);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { background: var(--color-accent); color: var(--color-accent-foreground); }
+  input, textarea, select { font: inherit; }
+}
+
+@utility texture-paper {
+  background-image: radial-gradient(oklch(0.38 0.061 128 / 6%) 0.7px, transparent 0.7px);
+  background-size: 12px 12px;
+}
+
+@utility section-space {
+  padding-block: 4rem;
+  @media (min-width: 768px) { padding-block: 6rem; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-9px) rotate(-1deg); }
+}
+@keyframes steam {
+  0% { opacity: 0; transform: translateY(5px) scale(0.9); }
+  45% { opacity: 0.65; }
+  100% { opacity: 0; transform: translateY(-14px) scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
+
+@media print {
+  header, footer, .no-print { display: none !important; }
+  body { background: white; }
+}
